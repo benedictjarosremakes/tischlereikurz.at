@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tischlerei Kurz – Traditionell innovativ</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      --color-bg: #F7F5F2;
+      --color-surface: #FFFFFF;
+      --color-text: #2A2826;
+      --color-text-muted: #6E6A65;
+      --color-accent: #B83333;
+      --color-footer: #1F1E1D;
+
+      --text-xs: clamp(0.75rem, 1.5vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 1.8vw, 1rem);
+      --text-base: clamp(1rem, 2vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 2.5vw, 1.375rem);
+      --text-xl: clamp(1.375rem, 3vw, 1.75rem);
+      --text-2xl: clamp(1.75rem, 4vw, 2.5rem);
+      --text-3xl: clamp(2.25rem, 5vw, 3.5rem);
+      --text-4xl: clamp(3rem, 7vw, 4.5rem);
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-24: 6rem;
+
+      --z-base: 0;
+      --z-raised: 10;
+      --z-dropdown: 100;
+      --z-sticky: 200;
+      --z-overlay: 500;
+      --z-modal: 1000;
+      --z-toast: 2000;
+      --z-max: 9000;
+
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      --radius-lg: 8px;
+      --radius-full: 9999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--color-text);
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    a:hover {
+      color: var(--color-accent);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    [data-lucide] {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--space-4);
+    }
+
+    @media (min-width: 768px) {
+      .container { padding: 0 var(--space-8); }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.875rem 1.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: var(--text-sm);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-radius: var(--radius-full);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      z-index: var(--z-raised);
+      border: 1px solid transparent;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--color-accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: #9a2b2b;
+      color: #fff;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border-color: var(--color-text);
+      color: var(--color-text);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--color-text);
+      color: #fff;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: var(--color-accent);
+      color: #fff;
+      padding: 8px;
+      z-index: var(--z-max);
+      transition: top 0.2s;
+    }
+    .skip-link:focus {
+      top: 0;
+    }
+
+    /* HEADER & NAVIGATION */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1001;
+      background-color: rgba(247, 245, 242, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(42, 40, 38, 0.05);
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 5rem;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: var(--text-xl);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--color-text);
+      z-index: 1002;
+      position: relative;
+    }
+
+    .desktop-nav {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav {
+        display: flex;
+        align-items: center;
+        gap: var(--space-8);
+      }
+      .desktop-nav a {
+        font-size: var(--text-sm);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+    }
+
+    /* MOBILE NAV */
+    .nav-toggle {
+      position: absolute;
+      right: 1.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1002;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 768px) {
+      .nav-toggle {
+        display: none;
+        pointer-events: none;
+      }
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background-color: var(--color-text);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .nav-toggle[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    .nav-toggle[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .mobile-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background-color: var(--color-bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .mobile-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-nav-links {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-6);
+      list-style: none;
+    }
+
+    .mobile-nav-links a {
+      font-size: var(--text-2xl);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      padding: 0.5rem 1rem;
+    }
+
+    /* REVEAL ANIMATION */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding-top: 8rem;
+      padding-bottom: clamp(4rem, 10vw, 8rem);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-12);
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-16);
+      }
+    }
+
+    .hero-content h1 {
+      font-size: var(--text-4xl);
+      margin-bottom: var(--space-6);
+      color: var(--color-text);
+    }
+
+    .hero-content p {
+      font-size: var(--text-xl);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-8);
+      max-width: 500px;
+    }
+
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: var(--space-4);
+      margin-top: var(--space-8);
+      padding-top: var(--space-6);
+      border-top: 1px solid rgba(42, 40, 38, 0.1);
+    }
+
+    .trust-badge img {
+      height: 24px;
+      width: auto;
+    }
+    
+    .stars {
+      display: flex;
+      gap: 2px;
+    }
+    .stars img {
+      height: 18px;
+    }
+
+    .hero-form-card {
+      background: var(--color-surface);
+      padding: clamp(2rem, 4vw, 3rem);
+      border-radius: var(--radius-md);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.04);
+      border: 1px solid rgba(0,0,0,0.02);
+    }
+
+    .hero-form-card h2 {
+      font-size: var(--text-2xl);
+      margin-bottom: var(--space-4);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-form-card p {
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-8);
+    }
+
+    .form-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+      margin-bottom: var(--space-8);
+    }
+
+    .option-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      padding: var(--space-6) var(--space-4);
+      background: var(--color-bg);
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: var(--text-sm);
+      color: var(--color-text);
+    }
+
+    .option-btn img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      opacity: 0.8;
+      transition: opacity 0.2s ease;
+    }
+
+    .option-btn:hover {
+      background: #f0ece6;
+    }
+
+    .option-btn.active {
+      border-color: var(--color-accent);
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(184, 51, 51, 0.1);
+    }
+    
+    .option-btn.active img {
+      opacity: 1;
+    }
+
+    /* INTRO SECTION */
+    .intro {
+      padding: clamp(4rem, 10vw, 8rem) 0;
+      text-align: center;
+    }
+
+    .intro-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .intro h2 {
+      font-size: var(--text-3xl);
+      margin-bottom: var(--space-6);
+    }
+
+    .intro p {
+      font-size: var(--text-lg);
+      color: var(--color-text-muted);
+    }
+
+    /* SERVICES SECTION */
+    .services {
+      padding: clamp(4rem, 10vw, 8rem) 0;
+      background-color: var(--color-surface);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: clamp(3rem, 6vw, 5rem);
+    }
+
+    .section-header h2 {
+      font-size: var(--text-3xl);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+    }
+
+    @media (min-width: 768px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .service-card {
+      background: var(--color-bg);
+      padding: var(--space-8);
+      border-radius: var(--radius-md);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+    }
+
+    .service-icon {
+      color: var(--color-accent);
+      margin-bottom: var(--space-6);
+    }
+
+    .service-card h3 {
+      font-size: var(--text-xl);
+      margin-bottom: var(--space-3);
+    }
+
+    .service-card p {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    /* PROCESS SECTION */
+    .process {
+      padding: clamp(4rem, 10vw, 8rem) 0;
+      overflow: hidden;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-12);
+      align-items: center;
+    }
+
+    @media (min-width: 1024px) {
+      .process-grid {
+        grid-template-columns: 5fr 7fr;
+        gap: var(--space-16);
+      }
+    }
+
+    .process-content h2 {
+      font-size: var(--text-3xl);
+      margin-bottom: var(--space-6);
+    }
+
+    .process-content p {
+      font-size: var(--text-lg);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-8);
+    }
+
+    .process-image-wrapper {
+      position: relative;
+      width: 100%;
+      height: clamp(300px, 40vw, 500px);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    @media (min-width: 1024px) {
+      .process-image-wrapper {
+        width: 120%; /* Bleed off right edge */
+      }
+    }
+
+    .process-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background-color: var(--color-footer);
+      color: #fff;
+      padding: clamp(4rem, 8vw, 7rem) 0 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-12);
+      margin-bottom: var(--space-12);
+    }
+
+    @media (min-width: 768px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .footer-grid {
+        grid-template-columns: 2fr 1fr 1fr;
+      }
+    }
+
+    .footer-brand h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: var(--text-2xl);
+      margin-bottom: var(--space-4);
+    }
+
+    .footer-brand p {
+      color: rgba(255,255,255,0.7);
+      max-width: 300px;
+      margin-bottom: var(--space-6);
+    }
+
+    .social-links {
+      display: flex;
+      gap: var(--space-4);
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      transition: background 0.2s ease;
+    }
+
+    .social-links a:hover {
+      background: var(--color-accent);
+    }
+
+    .footer-heading {
+      font-size: var(--text-lg);
+      font-family: 'Playfair Display', serif;
+      margin-bottom: var(--space-6);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .footer-links a, .footer-links button {
+      color: rgba(255,255,255,0.7);
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: var(--text-base);
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover, .footer-links button:hover {
+      color: #fff;
+    }
+
+    .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: var(--space-3);
+    }
+
+    .contact-item i {
+      color: var(--color-accent);
+    }
+
+    .footer-bottom {
+      padding-top: var(--space-6);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+      color: rgba(255,255,255,0.5);
+      font-size: var(--text-sm);
+    }
+
+    /* MODALS & POPUPS */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: var(--z-modal);
+      background: rgba(0,0,0,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-overlay.is-active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-content {
+      background: var(--color-surface);
+      width: 100%;
+      max-width: 480px;
+      padding: 2.5rem;
+      border-radius: var(--radius-md);
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.3s ease;
+    }
+
+    .modal-overlay.is-active .modal-content {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--color-text-muted);
+      padding: 0.5rem;
+      transition: color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      color: var(--color-accent);
+    }
+
+    .modal-title {
+      font-size: var(--text-2xl);
+      margin-bottom: var(--space-4);
+    }
+
+    .modal-body {
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-6);
+    }
+
+    .modal-body a {
+      color: var(--color-accent);
+      text-decoration: underline;
+    }
+
+    /* COOKIE BANNER */
+    .cookie-banner {
+      position: fixed;
+      bottom: var(--space-4);
+      left: var(--space-4);
+      right: var(--space-4);
+      max-width: 400px;
+      background: var(--color-surface);
+      padding: var(--space-6);
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      z-index: var(--z-toast);
+      transform: translateY(150%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .cookie-banner.is-visible {
+      transform: translateY(0);
+    }
+
+    .cookie-banner p {
+      font-size: var(--text-sm);
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-4);
+    }
+
+    .cookie-buttons {
+      display: flex;
+      gap: var(--space-3);
+    }
+    
+    .cookie-buttons .btn {
+      padding: 0.5rem 1rem;
+      font-size: var(--text-xs);
+      flex: 1;
+    }
+
+  </style>
+</head>
+<body>
+<!-- DEMO NOTICE BANNER - benedictjaros.com -->
+<style>
+#__demo_spacer{display:block;}
+#__demo_notice,#__demo_notice *{box-sizing:border-box;margin:0;padding:0;}
+#__demo_notice{
+  position:fixed;top:0;left:0;right:0;z-index:99999;
+  background:rgba(9,9,11,.97);
+  backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);
+  border-bottom:1px solid rgba(255,255,255,.07);
+  font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+}
+#__demo_inner{
+  max-width:1280px;margin:0 auto;
+  padding:0 44px 0 18px;min-height:38px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+}
+#__demo_dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;background:#f5c842;box-shadow:0 0 7px rgba(245,200,66,.55);}
+#__demo_label{color:#f5c842;font-weight:700;font-size:10px;letter-spacing:.12em;text-transform:uppercase;flex-shrink:0;}
+#__demo_divider{color:rgba(255,255,255,.15);font-size:12px;flex-shrink:0;}
+#__demo_text{color:rgba(255,255,255,.45);font-size:11.5px;line-height:1.45;flex:1 1 160px;}
+#__demo_links{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+#__demo_links a{
+  color:rgba(255,255,255,.38);font-size:11px;text-decoration:none;
+  border-bottom:1px solid rgba(255,255,255,.14);
+  transition:color .15s,border-color .15s;white-space:nowrap;
+}
+#__demo_links a:hover{color:rgba(255,255,255,.75);border-color:rgba(255,255,255,.4);}
+#__demo_link_sep{color:rgba(255,255,255,.15);font-size:10px;}
+#__demo_close{
+  position:absolute;right:0;top:0;bottom:0;width:40px;
+  background:none;border:none;cursor:pointer;
+  color:rgba(255,255,255,.28);font-size:16px;line-height:1;
+  display:flex;align-items:center;justify-content:center;
+  transition:color .15s;
+}
+#__demo_close:hover{color:rgba(255,255,255,.7);}
+@media(max-width:560px){
+  #__demo_inner{padding:7px 44px 7px 14px;gap:6px;}
+  #__demo_text{font-size:11px;flex:1 1 100%;order:3;}
+  #__demo_dot,#__demo_label{order:1;}
+  #__demo_divider{order:2;}
+  #__demo_links{order:4;}
+}
+</style>
+<div id="__demo_spacer"></div>
+<div id="__demo_notice" role="banner" aria-label="Demo notice">
+  <div id="__demo_inner">
+    <span id="__demo_dot"></span>
+    <span id="__demo_label">Demo</span>
+    <span id="__demo_divider">/</span>
+    <span id="__demo_text">Unofficial remake &mdash; not the real website. All content &amp; trademarks belong to their owners.</span>
+    <div id="__demo_links">
+      <a href="https://benedictjaros.com/impressum" target="_blank" rel="noopener noreferrer">Impressum</a>
+      <span id="__demo_link_sep">&middot;</span>
+      <a href="https://benedictjaros.com/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+    </div>
+  </div>
+  <button id="__demo_close" aria-label="Close demo notice">&#x2715;</button>
+</div>
+<script>
+(function () {
+  var spacer = document.getElementById('__demo_spacer');
+  var b = document.getElementById('__demo_notice');
+  var x = document.getElementById('__demo_close');
+  if (!b || !spacer) return;
+  function sync() { spacer.style.height = b.offsetHeight + 'px'; }
+  function hide() {
+    b.style.display = 'none'; spacer.style.height = '0';
+    try { sessionStorage.setItem('__demo_closed', '1'); } catch (e) {}
+  }
+  try { if (sessionStorage.getItem('__demo_closed')) { b.style.display = 'none'; spacer.style.height = '0'; return; } } catch (e) {}
+  sync();
+  window.addEventListener('resize', function () { if (b.style.display !== 'none') sync(); });
+  if (x) x.addEventListener('click', hide);
+}());
+</script>
+
+  <a href="#main" class="skip-link">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="logo">Kurz</a>
+      
+      <nav class="desktop-nav">
+        <a href="#leistungen">Leistungen</a>
+        <a href="#prozess">Alles aus einer Hand</a>
+        <button class="btn btn-primary" data-modal-trigger="anfrage">Anfrage senden</button>
+      </nav>
+
+      <button class="nav-toggle" aria-expanded="false" aria-label="Menü öffnen">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-overlay">
+    <ul class="mobile-nav-links">
+      <li><a href="#leistungen" class="mobile-link">Leistungen</a></li>
+      <li><a href="#prozess" class="mobile-link">Alles aus einer Hand</a></li>
+      <li><a href="#" class="mobile-link" data-modal-trigger="anfrage">Anfrage senden</a></li>
+    </ul>
+  </div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <h1>Die Bau- und Möbeltischlerei Kurz in Elsbethen – traditionell innovativ.</h1>
+          <p>1 Familienbetrieb – 3 Generationen – über 90 Jahre Erfahrung.</p>
+          
+          <div class="trust-badge">
+            <img src="https://cdn.trustindex.io/assets/platform/Google/icon.svg" alt="Google Logo">
+            <div class="stars">
+              <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="Star">
+              <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="Star">
+              <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="Star">
+              <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="Star">
+              <img src="https://cdn.trustindex.io/assets/platform/Google/star/f.svg" alt="Star">
+            </div>
+            <span style="font-size: var(--text-sm); font-weight: 600;">Hervorragende Bewertungen</span>
+          </div>
+        </div>
+
+        <div class="hero-form-wrapper reveal" style="--i:1">
+          <div class="hero-form-card">
+            <h2>Wir freuen uns auf Ihre Anfrage.</h2>
+            <p>Bei welchem Anliegen dürfen wir Sie unterstützen?</p>
+            
+            <div class="form-options" id="heroFormOptions">
+              <button class="option-btn" type="button" data-value="fenster">
+                <img src="https://tischlereikurz.at/wp-content/uploads/2024/09/1.png" alt="Fenster Icon">
+                Fenster
+              </button>
+              <button class="option-btn" type="button" data-value="moebel">
+                <img src="https://tischlereikurz.at/wp-content/uploads/2024/09/3.png" alt="Möbel Icon">
+                Möbel/Küche
+              </button>
+              <button class="option-btn" type="button" data-value="tueren">
+                <img src="https://tischlereikurz.at/wp-content/uploads/2024/09/5.png" alt="Türen Icon">
+                Türen
+              </button>
+              <button class="option-btn" type="button" data-value="boeden">
+                <img src="https://tischlereikurz.at/wp-content/uploads/2024/09/8.png" alt="Böden Icon">
+                Böden
+              </button>
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%;" data-modal-trigger="anfrage">Weiter zur Anfrage <i data-lucide="arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="intro">
+      <div class="container intro-content reveal">
+        <h2>Holz mit Stil</h2>
+        <p>Wir verbinden traditionelles Handwerk mit modernem Design. Jedes Stück, das unsere Werkstatt verlässt, ist ein Unikat, gefertigt mit höchster Präzision und Leidenschaft für den Werkstoff Holz.</p>
+      </div>
+    </section>
+
+    <section id="leistungen" class="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2>Unsere Leistungen</h2>
+        </div>
+        
+        <div class="services-grid">
+          <div class="service-card reveal" style="--i:0">
+            <div class="service-icon"><i data-lucide="layout-grid" width="32" height="32"></i></div>
+            <h3>Kastenfenster</h3>
+            <p>Reparaturen, Pflege, Neueinbau</p>
+          </div>
+          
+          <div class="service-card reveal" style="--i:1">
+            <div class="service-icon"><i data-lucide="sofa" width="32" height="32"></i></div>
+            <h3>Möbel</h3>
+            <p>Für die Ewigkeit</p>
+          </div>
+          
+          <div class="service-card reveal" style="--i:2">
+            <div class="service-icon"><i data-lucide="door-open" width="32" height="32"></i></div>
+            <h3>Türen & Böden</h3>
+            <p>Ein Blickfang der Extraklasse</p>
+          </div>
+          
+          <div class="service-card reveal" style="--i:3">
+            <div class="service-icon"><i data-lucide="wrench" width="32" height="32"></i></div>
+            <h3>Reparatur</h3>
+            <p>Reparaturen aller Art</p>
+          </div>
+          
+          <div class="service-card reveal" style="--i:4">
+            <div class="service-icon"><i data-lucide="sun" width="32" height="32"></i></div>
+            <h3>Außenbereich</h3>
+            <p>Terrasse - Fassaden - Balkon</p>
+          </div>
+          
+          <div class="service-card reveal" style="--i:5">
+            <div class="service-icon"><i data-lucide="chef-hat" width="32" height="32"></i></div>
+            <h3>Küchen</h3>
+            <p>Holzküchen - Einbau - Planung</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="prozess" class="process">
+      <div class="container process-grid">
+        <div class="process-content reveal">
+          <h2>Alles aus einer Hand.</h2>
+          <p>Egal um welche Tischlerarbeiten es sich handelt... Ihr Vorteil: Sie bekommen alles aus einer Hand und haben nur einen Ansprechpartner.</p>
+          <button class="btn btn-outline" data-modal-trigger="beratung">Beratung vereinbaren</button>
+        </div>
+        <div class="process-image-wrapper reveal" style="--i:1">
+          <img src="https://tischlereikurz.at/wp-content/uploads/2021/01/allesauseinerhand-1024x427.jpg" alt="Vorher/Nachher Raumrenovierung" loading="lazy">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Kurz</h3>
+          <p>Traditionell innovativ seit über 90 Jahren. Ihr Meisterbetrieb in Elsbethen.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Facebook" data-modal-trigger="social"><i data-lucide="facebook"></i></a>
+            <a href="#" aria-label="Instagram" data-modal-trigger="social"><i data-lucide="instagram"></i></a>
+          </div>
+        </div>
+        
+        <div class="footer-contact">
+          <h4 class="footer-heading">Kontakt</h4>
+          <div class="footer-links">
+            <span class="contact-item"><i data-lucide="phone"></i> 0662 625212</span>
+            <span class="contact-item"><i data-lucide="mail"></i> office@tischlereikurz.at</span>
+            <span class="contact-item"><i data-lucide="map-pin"></i> Tischlerweg 5, 5061 Elsbethen</span>
+          </div>
+        </div>
+
+        <div class="footer-legal">
+          <h4 class="footer-heading">Rechtliches</h4>
+          <ul class="footer-links">
+            <li><button data-modal-trigger="legal">Impressum</button></li>
+            <li><button data-modal-trigger="legal">Datenschutz</button></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>© 2026 Tischlerei Kurz — All original content, images & trademarks are property of their respective owners. Website rebuilt by Benedict Jaros.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="modal-anfrage" role="dialog" aria-modal="true" aria-labelledby="modal-anfrage-title">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Schließen"><i data-lucide="x"></i></button>
+      <h2 id="modal-anfrage-title" class="modal-title">Anfrage senden</h2>
+      <p class="modal-body">This feature will be live once the website is launched and configured. Contact us in the meantime — we'd love to hear from you.</p>
+      <button class="btn btn-primary modal-close-btn">Schließen</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-beratung" role="dialog" aria-modal="true" aria-labelledby="modal-beratung-title">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Schließen"><i data-lucide="x"></i></button>
+      <h2 id="modal-beratung-title" class="modal-title">Beratung vereinbaren</h2>
+      <p class="modal-body">This feature will be live once the website is launched and configured. Contact us in the meantime — we'd love to hear from you.</p>
+      <button class="btn btn-primary modal-close-btn">Schließen</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-social" role="dialog" aria-modal="true" aria-labelledby="modal-social-title">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Schließen"><i data-lucide="x"></i></button>
+      <h2 id="modal-social-title" class="modal-title">Social Media</h2>
+      <p class="modal-body">This feature will be live once the website is launched and configured. Contact us in the meantime — we'd love to hear from you.</p>
+      <button class="btn btn-primary modal-close-btn">Schließen</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-legal" role="dialog" aria-modal="true" aria-labelledby="modal-legal-title">
+    <div class="modal-content">
+      <button class="modal-close" aria-label="Schließen"><i data-lucide="x"></i></button>
+      <h2 id="modal-legal-title" class="modal-title">Rechtliche Hinweise</h2>
+      <div class="modal-body">
+        <p style="margin-bottom: 1rem;">Diese Website ist ein Demo-Remake und wurde nicht von oder für das Unternehmen erstellt. Die Inhalte dienen ausschließlich Demonstrationszwecken. Für unsere eigenen rechtlichen Informationen:</p>
+        <p><a href="https://benedictjaros.com/impressum" target="_blank">Impressum</a></p>
+        <p><a href="https://benedictjaros.com/datenschutz" target="_blank">Datenschutz</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- COOKIE BANNER -->
+  <div class="cookie-banner" id="cookieBanner">
+    <p>Wir verwenden Cookies, um Ihre Erfahrung auf unserer Website zu verbessern. Weitere Informationen finden Sie in unserer Datenschutzerklärung.</p>
+    <div class="cookie-buttons">
+      <button class="btn btn-primary" id="btnAcceptCookies">Akzeptieren</button>
+      <button class="btn btn-outline" id="btnDeclineCookies">Ablehnen</button>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize Icons
+      lucide.createIcons();
+
+      // Mobile Navigation
+      const navToggle = document.querySelector('.nav-toggle');
+      const mobileOverlay = document.querySelector('.mobile-overlay');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+      let isMenuOpen = false;
+
+      function toggleMenu() {
+        isMenuOpen = !isMenuOpen;
+        navToggle.setAttribute('aria-expanded', isMenuOpen);
+        mobileOverlay.classList.toggle('is-open');
+        document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+      }
+
+      navToggle.addEventListener('click', toggleMenu);
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (isMenuOpen) toggleMenu();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && isMenuOpen) toggleMenu();
+      });
+
+      // Scroll Reveal
+      const revealElements = document.querySelectorAll('.reveal');
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      // Hero Form Interaction
+      const formOptions = document.querySelectorAll('.option-btn');
+      formOptions.forEach(btn => {
+        btn.addEventListener('click', () => {
+          formOptions.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+        });
+      });
+
+      // Modals
+      const modalTriggers = document.querySelectorAll('[data-modal-trigger]');
+      const modals = document.querySelectorAll('.modal-overlay');
+      const closeButtons = document.querySelectorAll('.modal-close, .modal-close-btn');
+
+      function openModal(id) {
+        const modal = document.getElementById(`modal-${id}`);
+        if (modal) {
+          modal.classList.add('is-active');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+
+      function closeAllModals() {
+        modals.forEach(modal => modal.classList.remove('is-active'));
+        if (!isMenuOpen) document.body.style.overflow = '';
+      }
+
+      modalTriggers.forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+          e.preventDefault();
+          const modalId = trigger.getAttribute('data-modal-trigger');
+          openModal(modalId);
+        });
+      });
+
+      closeButtons.forEach(btn => {
+        btn.addEventListener('click', closeAllModals);
+      });
+
+      modals.forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeAllModals();
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAllModals();
+      });
+
+      // Cookie Banner
+      const cookieBanner = document.getElementById('cookieBanner');
+      const btnAccept = document.getElementById('btnAcceptCookies');
+      const btnDecline = document.getElementById('btnDeclineCookies');
+
+      if (!localStorage.getItem('cookie_consent')) {
+        setTimeout(() => {
+          cookieBanner.classList.add('is-visible');
+        }, 1000);
+      }
+
+      function handleCookieChoice(choice) {
+        localStorage.setItem('cookie_consent', choice);
+        cookieBanner.classList.remove('is-visible');
+      }
+
+      btnAccept.addEventListener('click', () => handleCookieChoice('accepted'));
+      btnDecline.addEventListener('click', () => handleCookieChoice('declined'));
+    });
+  </script>
+</body>
+</html>
